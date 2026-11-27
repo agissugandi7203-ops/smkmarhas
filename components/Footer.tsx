@@ -231,14 +231,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Giant Full-Width Brand Lockup (matches giant Lantern wordmark at bottom) */}
-        <div className="mt-14 flex items-center justify-center gap-3 sm:mt-16 sm:gap-6">
+        {/* Giant Full-Width Brand Lockup (single-line safe across all phone widths) */}
+        <div className="mt-14 flex flex-nowrap items-center justify-center gap-2.5 sm:mt-16 sm:gap-6">
           <img
             src="/images/logo-marhas.webp"
             alt="Logo SMK Marhas Margahayu"
-            className="h-14 w-14 shrink-0 object-contain sm:h-24 sm:w-24 md:h-32 md:w-32 lg:h-40 lg:w-40"
+            className="h-11 w-11 shrink-0 object-contain sm:h-24 sm:w-24 md:h-32 md:w-32 lg:h-40 lg:w-40"
           />
-          <span className="font-display text-[11.5vw] font-semibold leading-none tracking-tight text-white/95 select-none sm:text-[10.5vw] lg:text-[9.2rem] xl:text-[10.5rem]">
+          <span className="font-display whitespace-nowrap text-[9.6vw] font-semibold leading-none tracking-tight text-white/95 select-none sm:text-[10vw] lg:text-[9.2rem] xl:text-[10.5rem]">
             SMK MARHAS
           </span>
         </div>

@@ -93,11 +93,11 @@ export default function GuruStafPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {STAFF_MEMBERS.map((person) => (
             <article
               key={person.name}
-              className="overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(11,35,64,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(11,35,64,0.08)]"
+              className="w-[78vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(11,35,64,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(11,35,64,0.08)] sm:w-[44vw] sm:max-w-[320px] lg:w-auto lg:max-w-none"
             >
               <div className="relative flex aspect-[4/4.3] w-full items-end justify-center overflow-hidden bg-gradient-to-b from-sky-50 via-[#eef5fc] to-slate-100">
                 {person.photo ? (

@@ -65,11 +65,11 @@ export default function GaleriPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {GALLERY_PHOTOS.map((photo) => (
             <figure
               key={photo.title}
-              className="group overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(11,35,64,0.04)]"
+              className="group w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(11,35,64,0.04)] sm:w-[46vw] sm:max-w-[360px] lg:w-auto lg:max-w-none"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                 <img

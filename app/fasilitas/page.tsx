@@ -169,7 +169,7 @@ export default function FasilitasPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 touch-pan-x md:flex-wrap md:overflow-visible md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
               return (
@@ -177,7 +177,7 @@ export default function FasilitasPage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition sm:text-[13px] ${
+                  className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition sm:text-[13px] ${
                     isActive
                       ? "bg-[#007cc3] text-white shadow-sm"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-[#0b2340]"
@@ -190,12 +190,12 @@ export default function FasilitasPage() {
           </div>
         </div>
 
-        {/* Detailed Photos + Full Descriptions List */}
-        <div className="mt-10 space-y-10">
+        {/* Horizontal Swipe on Mobile/Tablet (< lg), Full Stacked Alternating Rows on Desktop */}
+        <div className="mt-10 flex touch-pan-x snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-1 lg:gap-10 lg:overflow-visible lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {filteredItems.map((item, idx) => (
             <article
               key={item.id}
-              className="grid grid-cols-1 items-center gap-7 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(11,35,64,0.04)] sm:p-7 lg:grid-cols-12 lg:gap-10"
+              className="grid w-[86vw] max-w-[440px] shrink-0 snap-center grid-cols-1 items-center gap-7 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(11,35,64,0.04)] sm:w-[70vw] sm:max-w-[560px] sm:p-7 lg:w-auto lg:max-w-none lg:grid-cols-12 lg:gap-10"
             >
               {/* Photo */}
               <div

@@ -125,6 +125,7 @@ export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const mobileTrackRef = useRef<HTMLDivElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const count = STORIES.length;
   const getIndex = (offset: number) => (active + offset + count) % count;
@@ -155,6 +156,26 @@ export default function TestimonialsSection() {
     target?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   };
 
+  const handleCoverflowTouchStart = (e: React.TouchEvent) => {
+    setPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleCoverflowTouchEnd = (e: React.TouchEvent) => {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null) {
+      const dx = endX - startX;
+      if (dx < -40) {
+        setActive((prev) => (prev + 1) % count);
+      } else if (dx > 40) {
+        setActive((prev) => (prev - 1 + count) % count);
+      }
+    }
+    touchStartX.current = null;
+    setPaused(false);
+  };
+
   const activeStory = STORIES[active];
 
   return (
@@ -174,8 +195,12 @@ export default function TestimonialsSection() {
         </h2>
       </div>
 
-      {/* Desktop/Tablet Coverflow: Full-Width Edge-to-Edge with Larger Stepped Side Strips */}
-      <div className="mt-12 hidden w-full items-center justify-center gap-3 px-0 sm:flex lg:gap-4">
+      {/* Desktop Coverflow (also supports horizontal touch swipe) */}
+      <div
+        onTouchStart={handleCoverflowTouchStart}
+        onTouchEnd={handleCoverflowTouchEnd}
+        className="mt-12 hidden w-full touch-pan-y items-center justify-center gap-3 px-0 lg:flex lg:gap-4"
+      >
         {LEFT_STRIPS.map((strip) => {
           const item = STORIES[getIndex(strip.offset)];
           return (
@@ -252,18 +277,18 @@ export default function TestimonialsSection() {
         })}
       </div>
 
-      {/* Mobile Horizontal Swipeable Scroll Track (uniform card size) */}
+      {/* Mobile & Tablet Horizontal Swipeable Scroll Track (uniform card size) */}
       <div
         ref={mobileTrackRef}
         onScroll={handleMobileScroll}
         onTouchStart={() => setPaused(true)}
         onTouchEnd={() => setPaused(false)}
-        className="mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-9 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 lg:hidden sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {STORIES.map((story) => (
           <article
             key={`mob-${story.id}`}
-            className="flex h-[430px] w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl bg-white p-3 shadow-[0_20px_45px_rgba(10,30,68,0.18)]"
+            className="flex h-[430px] w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl bg-white p-3 shadow-[0_20px_45px_rgba(10,30,68,0.18)] sm:w-[46vw] sm:max-w-[360px]"
           >
             <div
               className={`relative h-[190px] w-full shrink-0 overflow-hidden rounded-2xl ${story.imgBg}`}

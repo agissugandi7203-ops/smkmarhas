@@ -3,25 +3,6 @@
 import { FormEvent, useState } from "react";
 import Navbar, { ArrowUpRightIcon } from "@/components/Navbar";
 
-const CAMPUS_PHOTOS = [
-  {
-    label: "Gedung Utama SMK Marhas",
-    src: "/images/hero-marhas-bg.webp",
-  },
-  {
-    label: "Halaman & Lingkungan Kampus",
-    src: "/images/fasilitas-kampus.webp",
-  },
-  {
-    label: "Lab Coding Jurusan PPLG",
-    src: "/images/fasilitas-coding.webp",
-  },
-  {
-    label: "Workshop Mesin & Otomotif",
-    src: "/images/fasilitas-bubut.webp",
-  },
-];
-
 export default function ContactPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -29,10 +10,6 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  // Interactive Map Mode: "map" (Roadmap) vs "earth" (Google Earth Satellite + Campus Photos)
-  const [viewMode, setViewMode] = useState<"map" | "earth">("map");
-  const [activePhotoIdx, setActivePhotoIdx] = useState<number | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -46,19 +23,6 @@ export default function ContactPage() {
     setMessage("");
     setAgreed(false);
   };
-
-  const handleToggleSchoolView = () => {
-    setViewMode((prev) => {
-      const next = prev === "map" ? "earth" : "map";
-      if (next === "map") setActivePhotoIdx(null);
-      return next;
-    });
-  };
-
-  const mapSrc =
-    viewMode === "earth"
-      ? "https://maps.google.com/maps?q=SMK+MARHAS+Margahayu+Bandung&t=k&z=18&ie=UTF8&iwloc=&output=embed"
-      : "https://maps.google.com/maps?q=SMK+MARHAS+Margahayu+Bandung&t=m&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#edf4ff] via-[#e2edff] to-[#d6e6ff] text-[#0f172a]">
@@ -389,22 +353,18 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* MODERN INTERACTIVE GOOGLE MAPS + "LIHAT SEKOLAH" (GOOGLE EARTH + FOTO SEKOLAH) */}
+        {/* MODERN SIMPLE GOOGLE MAPS + DIRECT LINK KE GOOGLE MAPS */}
         <section
           id="peta-sekolah"
           aria-label="Lokasi dan Peta Kampus SMK Marhas Margahayu"
           className="mt-10 rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(15,45,95,0.08)] sm:p-8"
         >
-          {/* Header Bar + 2 Action Buttons ("Lihat Sekolah" & "Google Maps") */}
           <div className="flex flex-col justify-between gap-5 pb-6 md:flex-row md:items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 text-[11px] font-semibold text-[#007cc3]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#007cc3]" />
-                {viewMode === "earth"
-                  ? "Mode Satelit & Foto Kampus"
-                  : "Peta Lokasi Kampus"}
-              </span>
-              <h2 className="font-display mt-2 text-xl font-bold tracking-tight text-[#0f172a] sm:text-2xl">
+              <p className="text-xs font-medium text-slate-500">
+                Peta Lokasi Kampus
+              </p>
+              <h2 className="font-display mt-1 text-xl font-bold tracking-tight text-[#0f172a] sm:text-2xl">
                 Lokasi SMK Marhas Margahayu
               </h2>
               <p className="mt-1 text-xs text-slate-500 sm:text-sm">
@@ -413,33 +373,16 @@ export default function ContactPage() {
               </p>
             </div>
 
-            {/* Two Buttons: "Lihat Sekolah" (in-place switch) & "Maps" (route directions) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleToggleSchoolView}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold transition sm:text-sm ${
-                  viewMode === "earth"
-                    ? "bg-[#0b2340] text-white shadow-md"
-                    : "bg-sky-50 text-[#007cc3] ring-1 ring-sky-200 hover:bg-[#007cc3] hover:text-white"
-                }`}
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=SMK+MARHAS+Margahayu+Bandung"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-xs font-semibold text-[#0f172a] transition hover:bg-slate-200 sm:text-sm"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                </svg>
-                <span>
-                  {viewMode === "earth" ? "Kembali ke Peta" : "Lihat Sekolah"}
-                </span>
-              </button>
+                <span>Buka Google Maps</span>
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </a>
 
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=SMK+MARHAS+Margahayu+Bandung"
@@ -462,95 +405,15 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Interactive Map / Google Earth + Campus Photos Frame */}
-          <div className="relative h-[380px] w-full overflow-hidden rounded-[22px] border border-slate-200/80 bg-slate-100 sm:h-[460px]">
+          <div className="h-[380px] w-full overflow-hidden rounded-[22px] border border-slate-200/80 bg-slate-100 sm:h-[460px]">
             <iframe
-              key={viewMode}
-              src={mapSrc}
-              title={
-                viewMode === "earth"
-                  ? "Tampilan Satelit Google Earth SMK Marhas Margahayu"
-                  : "Peta Lokasi SMK Marhas Margahayu"
-              }
+              src="https://maps.google.com/maps?q=SMK+MARHAS+Margahayu+Bandung&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+              title="Peta Lokasi SMK Marhas Margahayu"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full w-full border-0"
               allowFullScreen
             />
-
-            {/* Floating Campus Info Pill (top-left of map) */}
-            <div className="pointer-events-none absolute top-4 left-4 hidden rounded-2xl border border-white/60 bg-white/92 px-4 py-2.5 shadow-lg backdrop-blur-md sm:block">
-              <p className="text-xs font-bold text-[#0b2340]">
-                SMK Marhas Margahayu
-              </p>
-              <p className="text-[11px] text-slate-500">
-                {viewMode === "earth"
-                  ? "Tampilan Google Earth · Klik foto sekolah di bawah"
-                  : "Terusan Kopo Km. 8, Kab. Bandung"}
-              </p>
-            </div>
-
-            {/* Selected Photo Light-in-Frame Overlay when inspecting school photo in Earth mode */}
-            {viewMode === "earth" && activePhotoIdx !== null && (
-              <div className="absolute inset-0 z-20 flex flex-col justify-between bg-black/80 p-4 backdrop-blur-sm sm:p-6">
-                <div className="flex items-center justify-between text-white">
-                  <span className="rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
-                    {CAMPUS_PHOTOS[activePhotoIdx].label}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActivePhotoIdx(null)}
-                    className="cursor-pointer rounded-full bg-white/20 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white/30"
-                  >
-                    Tutup Foto &rarr; Kembali ke Satelit
-                  </button>
-                </div>
-                <div className="flex flex-1 items-center justify-center overflow-hidden py-3">
-                  <img
-                    src={CAMPUS_PHOTOS[activePhotoIdx].src}
-                    alt={CAMPUS_PHOTOS[activePhotoIdx].label}
-                    className="max-h-full w-auto rounded-2xl object-contain shadow-2xl"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* In-place Campus Photo Strip (appears automatically when "Lihat Sekolah" Earth mode is active) */}
-            {viewMode === "earth" && (
-              <div className="absolute inset-x-3 bottom-3 z-10 rounded-2xl border border-white/25 bg-[#0b2340]/85 p-3 text-white shadow-xl backdrop-blur-md sm:inset-x-5 sm:bottom-4">
-                <div className="mb-2 flex items-center justify-between px-1">
-                  <p className="text-[11px] font-semibold tracking-wider text-sky-300 uppercase">
-                    Foto Lingkungan &amp; Fasilitas SMK Marhas
-                  </p>
-                  <span className="text-[11px] text-white/70">
-                    Klik foto untuk melihat lebih besar
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {CAMPUS_PHOTOS.map((photo, idx) => (
-                    <button
-                      key={photo.label}
-                      type="button"
-                      onClick={() => setActivePhotoIdx(idx)}
-                      className={`group flex cursor-pointer items-center gap-2.5 rounded-xl border p-1.5 text-left transition ${
-                        activePhotoIdx === idx
-                          ? "border-sky-400 bg-white/20"
-                          : "border-white/15 bg-white/10 hover:bg-white/20"
-                      }`}
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.label}
-                        className="h-11 w-14 shrink-0 rounded-lg object-cover"
-                      />
-                      <span className="line-clamp-2 text-[11px] font-medium text-white/95">
-                        {photo.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </section>
       </main>

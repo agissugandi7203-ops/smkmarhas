@@ -226,32 +226,48 @@ export default function Navbar({
             )}
           </nav>
 
-          {/* Right Standalone CTA Pair + Mobile Toggle */}
+          {/* Right Standalone CTA + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href="https://spmb.smkmarhas.sch.id/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-md transition-colors duration-300 ease-out sm:px-7 sm:py-3 sm:text-[14px] ${
+              className={`group inline-flex cursor-pointer rounded-full p-0.5 backdrop-blur-md transition duration-300 ease-out hover:scale-[1.02] active:scale-[0.99] ${
                 useDarkText
-                  ? "bg-black/5 text-[#111827] shadow-[0_4px_14px_rgba(15,23,42,0.08)] hover:bg-black/10"
-                  : "bg-white/20 text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)] hover:bg-white hover:text-[#111827]"
+                  ? "border border-black/10 bg-black/5 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+                  : "border border-white/30 bg-white/15 shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
               }`}
             >
-              Info SPMB
-            </a>
-            <a
-              href="https://spmb.smkmarhas.sch.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Buka portal informasi SPMB SMK Marhas"
-              className={`hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full backdrop-blur-md transition-colors duration-300 ease-out sm:flex sm:h-11 sm:w-11 ${
-                useDarkText
-                  ? "bg-black/5 text-[#111827] shadow-[0_4px_14px_rgba(15,23,42,0.08)] hover:bg-black/10"
-                  : "bg-white/20 text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)] hover:bg-white hover:text-[#111827]"
-              }`}
-            >
-              <ArrowUpRightIcon className="h-[18px] w-[18px]" />
+              <span
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-300 sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[14px] ${
+                  useDarkText
+                    ? "bg-white/80 text-[#111827] group-hover:bg-[#111827] group-hover:text-white"
+                    : "bg-white/15 text-white group-hover:bg-white group-hover:text-[#111827]"
+                }`}
+              >
+                <span>Info SPMB</span>
+                <span
+                  className={`flex h-5 w-5 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45 sm:h-6 sm:w-6 ${
+                    useDarkText
+                      ? "bg-[#111827] text-white group-hover:bg-white group-hover:text-[#111827]"
+                      : "bg-white text-[#111827]"
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3 w-3 -rotate-45"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </span>
             </a>
 
             <button

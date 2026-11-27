@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import Footer from "@/components/Footer";
+import MobileSpmbCta from "@/components/MobileSpmbCta";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-[#092746] text-white font-sans">
         <div className="flex-1">{children}</div>
+        <MobileSpmbCta />
         <Footer />
       </body>
     </html>

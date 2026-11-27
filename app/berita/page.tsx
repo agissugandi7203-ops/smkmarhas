@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 
 type NewsCategory =
@@ -246,6 +246,30 @@ export default function BeritaPage() {
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(
     null,
   );
+  const heroTouchStartX = useRef<number | null>(null);
+
+  const handleHeroTouchStart = (e: React.TouchEvent) => {
+    setIsHeroPaused(true);
+    heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleHeroTouchEnd = (e: React.TouchEvent) => {
+    const startX = heroTouchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null && featuredArticles.length > 1) {
+      const dx = endX - startX;
+      if (dx < -40) {
+        setHeroIndex((prev) => (prev + 1) % featuredArticles.length);
+      } else if (dx > 40) {
+        setHeroIndex(
+          (prev) =>
+            (prev - 1 + featuredArticles.length) % featuredArticles.length,
+        );
+      }
+    }
+    heroTouchStartX.current = null;
+    setIsHeroPaused(false);
+  };
 
   // Auto-advance featured banner carousel
   useEffect(() => {
@@ -349,7 +373,9 @@ export default function BeritaPage() {
               <div
                 onMouseEnter={() => setIsHeroPaused(true)}
                 onMouseLeave={() => setIsHeroPaused(false)}
-                className="group relative overflow-hidden rounded-[22px] bg-neutral-900 shadow-[0_20px_50px_rgba(15,23,42,0.12)] sm:rounded-[26px]"
+                onTouchStart={handleHeroTouchStart}
+                onTouchEnd={handleHeroTouchEnd}
+                className="group relative touch-pan-y overflow-hidden rounded-[22px] bg-neutral-900 shadow-[0_20px_50px_rgba(15,23,42,0.12)] sm:rounded-[26px]"
               >
                 <div className="relative min-h-[380px] w-full sm:h-[440px] lg:h-[480px]">
                   <img
@@ -507,7 +533,7 @@ export default function BeritaPage() {
 
           {/* Filter Tabs & Sort Bar */}
           <div className="mt-6 flex flex-col gap-4 border-b border-slate-100 pb-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            <div className="flex touch-pan-x items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
                 return (
@@ -566,12 +592,12 @@ export default function BeritaPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="flex touch-pan-x snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 lg:overflow-visible lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {filteredArticles.map((article) => (
                   <article
                     key={article.id}
                     onClick={() => setSelectedArticle(article)}
-                    className="group flex cursor-pointer flex-col"
+                    className="group flex w-[82vw] max-w-[350px] shrink-0 snap-center cursor-pointer flex-col sm:w-[46vw] sm:max-w-[370px] lg:w-auto lg:max-w-none"
                   >
                     {/* Thumbnail + Floating Category Pill */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
