@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type NavItem = {
   label: string;
@@ -81,9 +81,31 @@ export default function Navbar({
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
+  const [openDesktopSub, setOpenDesktopSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDesktopSub(null);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenDesktopSub(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     const footer = document.querySelector("footer");
@@ -158,8 +180,9 @@ export default function Navbar({
             </div>
           </Link>
 
-          {/* Center Standalone Navbar */}
+          {/* Center Standalone Navbar (supports mouse hover AND iPad/tablet touch tap) */}
           <nav
+            ref={navRef}
             aria-label="Navigasi Utama"
             className="relative hidden items-center gap-0.5 rounded-xl px-3 py-2 lg:flex xl:gap-1.5 xl:px-4"
           >
@@ -171,10 +194,32 @@ export default function Navbar({
             />
             {NAV_LINKS.map((item) =>
               item.children ? (
-                <div key={item.label} className="group/item relative z-10">
-                  <Link
-                    href={item.href}
-                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-[13.5px] font-medium whitespace-nowrap tracking-[0.01em] transition-colors duration-300 ease-out xl:px-3.5 xl:text-[14.5px] ${
+                <div
+                  key={item.label}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") {
+                      setOpenDesktopSub(item.label);
+                    }
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === "mouse") {
+                      setOpenDesktopSub((prev) =>
+                        prev === item.label ? null : prev,
+                      );
+                    }
+                  }}
+                  className="relative z-10"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={openDesktopSub === item.label}
+                    aria-haspopup="menu"
+                    onClick={() =>
+                      setOpenDesktopSub((prev) =>
+                        prev === item.label ? null : item.label,
+                      )
+                    }
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-2 text-[13.5px] font-medium whitespace-nowrap tracking-[0.01em] transition-colors duration-300 ease-out xl:px-3.5 xl:text-[14.5px] ${
                       scrolled || isLightTop
                         ? "text-[#111827]/85 hover:bg-slate-900/5 hover:text-[#111827]"
                         : "text-white/95 hover:bg-white/15 hover:text-white"
@@ -184,7 +229,9 @@ export default function Navbar({
                     <svg
                       viewBox="0 0 20 20"
                       fill="currentColor"
-                      className="h-3.5 w-3.5 opacity-75 transition-transform duration-200 group-hover/item:rotate-180"
+                      className={`h-3.5 w-3.5 opacity-75 transition-transform duration-200 ${
+                        openDesktopSub === item.label ? "rotate-180" : ""
+                      }`}
                       aria-hidden="true"
                     >
                       <path
@@ -193,14 +240,23 @@ export default function Navbar({
                         clipRule="evenodd"
                       />
                     </svg>
-                  </Link>
+                  </button>
 
-                  <div className="pointer-events-none invisible absolute top-full left-0 z-50 min-w-[260px] pt-2.5 opacity-0 transition-all duration-200 group-hover/item:pointer-events-auto group-hover/item:visible group-hover/item:opacity-100">
+                  <div
+                    role="menu"
+                    className={`absolute top-full left-0 z-50 min-w-[260px] pt-2.5 transition-all duration-200 ${
+                      openDesktopSub === item.label
+                        ? "pointer-events-auto visible translate-y-0 opacity-100"
+                        : "pointer-events-none invisible -translate-y-1 opacity-0"
+                    }`}
+                  >
                     <div className="rounded-xl bg-white/95 p-2 text-[#111827] shadow-[0_16px_40px_rgba(11,35,64,0.16)] backdrop-blur-xl">
                       {item.children.map((sub) => (
                         <Link
                           key={sub.label}
                           href={sub.href}
+                          role="menuitem"
+                          onClick={() => setOpenDesktopSub(null)}
                           className="block rounded-lg px-3.5 py-2.5 text-[13px] font-medium text-[#111827]/85 transition-colors hover:bg-slate-900/5 hover:text-[#0b2340]"
                         >
                           {sub.label}
