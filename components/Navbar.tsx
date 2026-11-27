@@ -86,6 +86,7 @@ export default function Navbar({
   const [pastHero, setPastHero] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
+  const hoverOpenedAtRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
     const handleOutside = (e: PointerEvent) => {
@@ -198,6 +199,7 @@ export default function Navbar({
                   key={item.label}
                   onPointerEnter={(e) => {
                     if (e.pointerType === "mouse") {
+                      hoverOpenedAtRef.current[item.label] = Date.now();
                       setOpenDesktopSub(item.label);
                     }
                   }}
@@ -214,11 +216,18 @@ export default function Navbar({
                     type="button"
                     aria-expanded={openDesktopSub === item.label}
                     aria-haspopup="menu"
-                    onClick={() =>
-                      setOpenDesktopSub((prev) =>
-                        prev === item.label ? null : item.label,
-                      )
-                    }
+                    onClick={() => {
+                      const openedRecentlyByHover =
+                        Date.now() -
+                          (hoverOpenedAtRef.current[item.label] ?? 0) <
+                        450;
+                      setOpenDesktopSub((prev) => {
+                        if (prev === item.label && openedRecentlyByHover) {
+                          return item.label;
+                        }
+                        return prev === item.label ? null : item.label;
+                      });
+                    }}
                     className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-2 text-[13.5px] font-medium whitespace-nowrap tracking-[0.01em] transition-colors duration-300 ease-out xl:px-3.5 xl:text-[14.5px] ${
                       scrolled || isLightTop
                         ? "text-[#111827]/85 hover:bg-slate-900/5 hover:text-[#111827]"
