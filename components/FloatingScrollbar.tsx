@@ -155,12 +155,12 @@ export default function FloatingScrollbar() {
       onMouseLeave={() => {
         if (!dragging) flashActive();
       }}
-      className={`fixed top-3 right-1.5 bottom-3 z-[60] hidden w-3.5 cursor-pointer bg-transparent select-none md:block transition-opacity duration-300 ${
+      className={`fixed top-1 right-0 bottom-1 z-[60] hidden w-3 cursor-pointer items-start justify-end bg-transparent select-none md:flex transition-opacity duration-300 ${
         !scrollable
           ? "pointer-events-none opacity-0"
           : dragging || active
             ? "opacity-100"
-            : "opacity-80 hover:opacity-100"
+            : "opacity-85 hover:opacity-100"
       }`}
     >
       <div
@@ -169,10 +169,10 @@ export default function FloatingScrollbar() {
           height: `${thumbHeight}px`,
           transform: `translate3d(0, ${thumbTop}px, 0)`,
         }}
-        className={`mx-auto rounded-full bg-white/95 shadow-[0_1px_8px_rgba(15,23,42,0.28)] ring-1 ring-slate-900/20 backdrop-blur-md transition-[width,background-color] duration-150 ${
+        className={`rounded-l-full bg-white/95 shadow-[0_1px_8px_rgba(15,23,42,0.28)] ring-1 ring-slate-900/20 backdrop-blur-md transition-[width,background-color] duration-150 ${
           dragging
-            ? "w-2 bg-white"
-            : "w-1.5 hover:w-2 hover:bg-white"
+            ? "w-2.5 bg-white"
+            : "w-1.5 hover:w-2.5 hover:bg-white"
         }`}
       />
     </div>
