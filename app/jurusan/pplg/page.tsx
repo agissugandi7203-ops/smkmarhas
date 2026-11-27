@@ -15,6 +15,8 @@ export default function PplgPage() {
       <img
         src="/images/pplg-hero-bg.webp"
         alt="Laboratorium komputer PPLG SMK Marhas Margahayu"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       />
       <div
@@ -22,33 +24,20 @@ export default function PplgPage() {
         className="pointer-events-none absolute inset-0 z-[5] bg-black/55"
       />
 
-      {/* Mobile: Left & Right Students clustered closely at bottom center */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-center -space-x-4 sm:hidden"
-      >
-        <img
-          src="/images/pplg-student-left.webp"
-          alt="Siswa PPLG SMK Marhas Margahayu"
-          className="h-[43vh] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
-        />
-        <img
-          src="/images/pplg-student-right.webp"
-          alt="Siswi PPLG SMK Marhas Margahayu"
-          className="h-[43vh] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
-        />
-      </div>
-
-      {/* Tablet & Desktop: Left Student (Boy) & Right Student (Girl) framing center copy */}
+      {/* Single Pair of Student Cutouts (responsive across Mobile, Tablet, & Desktop — avoids duplicate mobile image downloads) */}
       <img
         src="/images/pplg-student-left.webp"
         alt="Siswa PPLG SMK Marhas Margahayu"
-        className="pointer-events-none absolute bottom-0 left-0 z-20 hidden w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:block sm:h-[56vh] md:h-[64vh] lg:left-2 lg:h-[74vh] xl:left-6 xl:h-[78vh]"
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-[43vh] w-auto -translate-x-[92%] object-contain object-bottom drop-shadow-lg sm:left-0 sm:h-[56vh] sm:translate-x-0 sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:h-[64vh] lg:left-2 lg:h-[74vh] xl:left-6 xl:h-[78vh]"
       />
       <img
         src="/images/pplg-student-right.webp"
         alt="Siswi PPLG SMK Marhas Margahayu"
-        className="pointer-events-none absolute right-0 bottom-0 z-20 hidden w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:block sm:h-[56vh] md:h-[64vh] lg:right-2 lg:h-[74vh] xl:right-6 xl:h-[78vh]"
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute right-1/2 bottom-0 z-20 h-[43vh] w-auto translate-x-[92%] object-contain object-bottom drop-shadow-lg sm:right-0 sm:h-[56vh] sm:translate-x-0 sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:h-[64vh] lg:right-2 lg:h-[74vh] xl:right-6 xl:h-[78vh]"
       />
 
       <Navbar variant="hero" />

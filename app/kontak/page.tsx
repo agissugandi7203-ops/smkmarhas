@@ -31,6 +31,8 @@ export default function ContactPage() {
         <img
           src="/images/hero-marhas-bg.webp"
           alt="Gedung SMK Marhas Margahayu — SMK Pusat Keunggulan"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 z-0 h-full w-full origin-[50%_58%] scale-[1.1] object-cover object-center"
         />
 
@@ -46,12 +48,16 @@ export default function ContactPage() {
         <img
           src="/images/contact-hero-left.webp"
           alt="Siswa-siswi jurusan PPLG dan Teknik Mesin SMK Marhas"
-          className="pointer-events-none absolute bottom-0 -left-2 z-20 w-[49vw] max-w-[240px] object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:left-0 sm:h-[44vh] sm:w-auto sm:max-w-none md:h-[50vh] lg:left-3 lg:h-[56vh] xl:left-6 xl:h-[62vh]"
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute bottom-0 -left-2 z-20 w-[49vw] max-w-[240px] object-contain object-bottom drop-shadow-lg sm:left-0 sm:h-[44vh] sm:w-auto sm:max-w-none sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:h-[50vh] lg:left-3 lg:h-[56vh] xl:left-6 xl:h-[62vh]"
         />
         <img
           src="/images/contact-hero-right.webp"
           alt="Aktivitas belajar siswa SMK Marhas Margahayu"
-          className="pointer-events-none absolute -right-2 bottom-0 z-20 w-[45vw] max-w-[220px] object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:right-0 sm:h-[44vh] sm:w-auto sm:max-w-none md:h-[50vh] lg:right-3 lg:h-[56vh] xl:right-6 xl:h-[62vh]"
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute -right-2 bottom-0 z-20 w-[45vw] max-w-[220px] object-contain object-bottom drop-shadow-lg sm:right-0 sm:h-[44vh] sm:w-auto sm:max-w-none sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:h-[50vh] lg:right-3 lg:h-[56vh] xl:right-6 xl:h-[62vh]"
         />
 
         {/* Bottom Vignette for contrast */}
@@ -244,7 +250,9 @@ export default function ContactPage() {
               <img
                 src="/images/contact-students-down.webp"
                 alt="Siswa-siswi SMK Marhas Margahayu menunjuk kontak sekolah"
-                className="relative z-10 max-h-[320px] w-auto object-contain object-bottom drop-shadow-[0_12px_24px_rgba(15,45,95,0.18)] sm:max-h-[350px]"
+                loading="lazy"
+                decoding="async"
+                className="relative z-10 max-h-[320px] w-auto object-contain object-bottom drop-shadow-md sm:max-h-[350px] sm:drop-shadow-[0_12px_24px_rgba(15,45,95,0.18)]"
               />
             </div>
 

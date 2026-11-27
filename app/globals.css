@@ -59,3 +59,21 @@ body {
 .animate-marquee-rtl-ultra-slow:hover {
   animation-play-state: paused;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-rtl,
+  .animate-marquee-rtl-slow,
+  .animate-marquee-rtl-ultra-slow {
+    animation-play-state: paused;
+  }
+}
+
+/* Defer layout & paint of offscreen below-the-fold sections on mobile/desktop */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

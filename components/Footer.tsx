@@ -236,6 +236,8 @@ export default function Footer() {
           <img
             src="/images/logo-marhas.webp"
             alt="Logo SMK Marhas Margahayu"
+            loading="lazy"
+            decoding="async"
             className="h-11 w-11 shrink-0 object-contain sm:h-24 sm:w-24 md:h-32 md:w-32 lg:h-40 lg:w-40"
           />
           <span className="font-display whitespace-nowrap text-[9.6vw] font-semibold leading-none tracking-tight text-white/95 select-none sm:text-[10vw] lg:text-[9.2rem] xl:text-[10.5rem]">

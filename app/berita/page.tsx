@@ -271,13 +271,15 @@ export default function BeritaPage() {
     setIsHeroPaused(false);
   };
 
-  // Auto-advance featured banner carousel
+  // Auto-advance featured banner carousel only when visible near top & tab active
   useEffect(() => {
     if (isHeroPaused || selectedArticle || featuredArticles.length <= 1) {
       return;
     }
     const timer = setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % featuredArticles.length);
+      if (!document.hidden && window.scrollY < 560) {
+        setHeroIndex((prev) => (prev + 1) % featuredArticles.length);
+      }
     }, 4500);
     return () => clearInterval(timer);
   }, [isHeroPaused, selectedArticle, featuredArticles.length]);
@@ -334,6 +336,8 @@ export default function BeritaPage() {
             src="/images/hero-sky-bg.webp"
             alt="Langit biru SMK Marhas Margahayu"
             aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
             className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
           />
           <div
@@ -353,6 +357,8 @@ export default function BeritaPage() {
             <img
               src="/images/model-left.webp"
               alt="Siswi SMK Marhas Margahayu"
+              loading="lazy"
+              decoding="async"
               className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
             />
           </div>
@@ -364,6 +370,8 @@ export default function BeritaPage() {
             <img
               src="/images/model-right.webp"
               alt="Siswi SMK Marhas Margahayu"
+              loading="lazy"
+              decoding="async"
               className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
             />
           </div>
@@ -381,6 +389,8 @@ export default function BeritaPage() {
                   <img
                     src={activeHero.image}
                     alt={activeHero.title}
+                    fetchPriority="high"
+                    decoding="async"
                     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                   <div
@@ -604,6 +614,8 @@ export default function BeritaPage() {
                       <img
                         src={article.image}
                         alt={article.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3 left-3 rounded-full bg-black/45 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">

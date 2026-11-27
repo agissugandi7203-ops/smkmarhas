@@ -2,16 +2,24 @@ export default function PrincipalWelcomeSection() {
   return (
     <section
       id="profil"
-      className="relative overflow-hidden bg-gradient-to-b from-[#f8fbff] via-white to-white pt-16 pb-0 text-[#0b2340] sm:pt-24 lg:pt-28"
+      className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#f8fbff] via-white to-white pt-16 pb-0 text-[#0b2340] sm:pt-24 lg:pt-28"
     >
-      {/* Subtle organic ambient accents */}
+      {/* Subtle organic ambient accents (radial gradients instead of heavy GPU Gaussian blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -left-16 h-72 w-72 rounded-full bg-sky-100/80 blur-3xl"
+        className="pointer-events-none absolute -top-20 -left-20 h-96 w-96"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(224,242,254,0.85) 0%, rgba(224,242,254,0) 70%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-10 bottom-10 h-64 w-64 rounded-full bg-amber-100/60 blur-3xl"
+        className="pointer-events-none absolute right-2 bottom-2 h-80 w-80"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(254,243,199,0.65) 0%, rgba(254,243,199,0) 70%)",
+        }}
       />
 
       <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 items-end gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-8">
@@ -24,11 +32,19 @@ export default function PrincipalWelcomeSection() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[#0086d1]/20 blur-2xl sm:h-56 sm:w-56 lg:left-16 lg:translate-x-0"
+            className="pointer-events-none absolute top-4 left-1/2 h-60 w-60 -translate-x-1/2 sm:h-72 sm:w-72 lg:left-8 lg:translate-x-0"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(0,134,209,0.18) 0%, rgba(0,134,209,0) 70%)",
+            }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-8 left-4 h-24 w-24 rounded-full bg-amber-400/30 blur-xl sm:h-32 sm:w-32"
+            className="pointer-events-none absolute bottom-4 left-0 h-36 w-36 sm:h-44 sm:w-44"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(251,191,36,0) 70%)",
+            }}
           />
           {/* Subtle decorative dot pattern on top-left */}
           <div
@@ -45,7 +61,9 @@ export default function PrincipalWelcomeSection() {
             <img
               src="/images/kepsek-cutout.webp"
               alt="Hj. Siti Maryam, S.H., M.M. — Kepala SMK Marhas Margahayu"
-              className="h-[370px] w-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(11,35,64,0.16)] sm:h-[450px] lg:h-[520px]"
+              loading="lazy"
+              decoding="async"
+              className="h-[370px] w-auto object-contain object-bottom drop-shadow-md sm:h-[450px] sm:drop-shadow-[0_14px_24px_rgba(11,35,64,0.16)] lg:h-[520px]"
             />
             {/* Soft dark gradient base under the portrait for crisp name legibility */}
             <div className="relative -mt-20 w-full max-w-[340px] rounded-2xl bg-gradient-to-t from-[#081c36] via-[#0b2749]/95 to-[#0e325c]/80 px-5 py-4 text-center text-white shadow-[0_14px_32px_rgba(8,28,54,0.28)] backdrop-blur-md">

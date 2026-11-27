@@ -53,7 +53,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-label="Pertanyaan yang Sering Diajukan"
-      className="w-full bg-gradient-to-b from-[#eef4fc] via-[#e0ecfb] to-[#cadff7] py-18 text-[#0b2340] sm:py-24 lg:py-28"
+      className="cv-auto w-full bg-gradient-to-b from-[#eef4fc] via-[#e0ecfb] to-[#cadff7] py-18 text-[#0b2340] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1260px] px-6 sm:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -82,6 +82,8 @@ export default function FaqSection() {
                       <img
                         src={avatar.src}
                         alt={avatar.alt}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top"
                       />
                     </div>

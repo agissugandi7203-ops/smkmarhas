@@ -51,6 +51,8 @@ function MarqueeRow({
           <img
             src={partner.logo}
             alt={`Logo ${partner.name}`}
+            loading="lazy"
+            decoding="async"
             className={
               partner.isWordmark
                 ? "h-11 w-auto max-w-[155px] object-contain sm:h-12"
@@ -72,7 +74,7 @@ export default function PartnersMarqueeSection() {
   return (
     <section
       id="bkk"
-      className="overflow-hidden bg-white py-16 text-[#0b2340] sm:py-20 lg:py-24"
+      className="cv-auto overflow-hidden bg-white py-16 text-[#0b2340] sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-6 text-center sm:px-10 lg:px-14">
         <p className="text-xs font-semibold tracking-[0.22em] text-[#007cc3] uppercase">

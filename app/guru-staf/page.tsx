@@ -104,6 +104,8 @@ export default function GuruStafPage() {
                   <img
                     src={person.photo}
                     alt={person.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain object-bottom px-4 pt-4"
                   />
                 ) : (

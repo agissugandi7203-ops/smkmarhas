@@ -124,6 +124,8 @@ const RIGHT_STRIPS = [
 export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const mobileTrackRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -131,12 +133,29 @@ export default function TestimonialsSection() {
   const getIndex = (offset: number) => (active + offset + count) % count;
 
   useEffect(() => {
-    if (paused) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    // Only auto-rotate coverflow when desktop coverflow is active, visible in viewport, and tab is active
+    if (paused || !inView) return;
+    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+    if (!isDesktop) return;
+
     const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % count);
+      if (!document.hidden) {
+        setActive((prev) => (prev + 1) % count);
+      }
     }, 2800);
     return () => window.clearInterval(timer);
-  }, [paused, count]);
+  }, [paused, inView, count]);
 
   const handleMobileScroll = () => {
     const el = mobileTrackRef.current;
@@ -180,10 +199,11 @@ export default function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="prestasi"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-b from-[#234d94] via-[#6d8ec9] to-[#eef4fc] py-18 text-[#0b2340] sm:py-24 lg:py-28"
+      className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#234d94] via-[#6d8ec9] to-[#eef4fc] py-18 text-[#0b2340] sm:py-24 lg:py-28"
     >
       {/* Centered Header */}
       <div className="mx-auto max-w-[900px] px-6 text-center text-white">
@@ -214,6 +234,8 @@ export default function TestimonialsSection() {
               <img
                 src={item.image}
                 alt={item.name}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
             </button>
@@ -252,6 +274,8 @@ export default function TestimonialsSection() {
             <img
               src={activeStory.image}
               alt={activeStory.name}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </div>
@@ -270,6 +294,8 @@ export default function TestimonialsSection() {
               <img
                 src={item.image}
                 alt={item.name}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
             </button>
@@ -296,6 +322,8 @@ export default function TestimonialsSection() {
               <img
                 src={story.image}
                 alt={story.name}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
             </div>

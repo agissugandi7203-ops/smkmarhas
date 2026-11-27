@@ -68,6 +68,9 @@ function MarhasMark() {
     <img
       src="/images/logo-marhas.webp"
       alt="Logo SMK Marhas Margahayu"
+      width={44}
+      height={44}
+      decoding="async"
       className="h-10 w-10 object-contain sm:h-11 sm:w-11"
     />
   );
@@ -111,20 +114,40 @@ export default function Navbar({
   useEffect(() => {
     const footer = document.querySelector("footer");
     const heroSection = document.querySelector("section");
-    const isFullScreenHero = heroSection?.classList.contains("h-screen") ?? false;
+    const isFullScreenHero =
+      heroSection?.classList.contains("h-screen") ?? false;
+
     let rafId = 0;
+    let pastHeroY = Math.max(window.innerHeight - 90, 560);
+    let overFooterY = Number.POSITIVE_INFINITY;
+
+    const measureOffsets = () => {
+      const scrollTop = window.scrollY;
+      if (heroSection) {
+        const heroBottomDoc =
+          heroSection.getBoundingClientRect().bottom + scrollTop;
+        pastHeroY = Math.max(
+          heroBottomDoc - (isFullScreenHero ? 68 : 165),
+          80,
+        );
+      } else {
+        pastHeroY = Math.max(window.innerHeight - 90, 560);
+      }
+
+      if (footer) {
+        const footerTopDoc = footer.getBoundingClientRect().top + scrollTop;
+        overFooterY = footerTopDoc - 72;
+      } else {
+        overFooterY = Number.POSITIVE_INFINITY;
+      }
+    };
 
     const update = () => {
       rafId = 0;
       const y = window.scrollY;
       const nextScrolled = y > 24;
-      const nextPastHero = heroSection
-        ? heroSection.getBoundingClientRect().bottom <=
-          (isFullScreenHero ? 68 : 165)
-        : y > Math.max(window.innerHeight - 90, 560);
-      const nextOverFooter = footer
-        ? footer.getBoundingClientRect().top <= 72
-        : false;
+      const nextPastHero = y >= pastHeroY;
+      const nextOverFooter = y >= overFooterY;
 
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       setPastHero((prev) => (prev === nextPastHero ? prev : nextPastHero));
@@ -137,13 +160,24 @@ export default function Navbar({
       }
     };
 
+    const onResize = () => {
+      measureOffsets();
+      onScroll();
+    };
+
+    measureOffsets();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+
+    const observer = new ResizeObserver(measureOffsets);
+    observer.observe(document.body);
+
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      observer.disconnect();
     };
   }, [pathname]);
 
@@ -194,7 +228,7 @@ export default function Navbar({
           >
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 rounded-xl bg-white/85 shadow-[0_10px_28px_rgba(11,35,64,0.10)] backdrop-blur-xl transition-opacity duration-300 ease-out ${
+              className={`pointer-events-none absolute inset-0 rounded-xl bg-white/88 shadow-[0_10px_28px_rgba(11,35,64,0.10)] backdrop-blur-md transition-opacity duration-300 ease-out lg:backdrop-blur-xl ${
                 scrolled || isLightTop ? "opacity-100" : "opacity-0"
               }`}
             />

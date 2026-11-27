@@ -207,6 +207,8 @@ export default function FasilitasPage() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-black/50 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">

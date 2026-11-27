@@ -7,6 +7,8 @@ export default function HeroSection() {
       <img
         src="/images/hero-marhas-bg.webp"
         alt="Gedung SMK Marhas Margahayu — SMK Pusat Keunggulan"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 z-0 h-full w-full origin-[50%_58%] scale-[1.1] object-cover object-center"
       />
 
@@ -23,12 +25,16 @@ export default function HeroSection() {
       <img
         src="/images/model-left.webp"
         alt="Siswi SMK Marhas Margahayu mengenakan seragam praktik"
-        className="pointer-events-none absolute bottom-0 -left-7 z-20 h-[41vh] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:-left-2 sm:h-[56vh] md:left-0 md:h-[64vh] lg:left-1 lg:h-[72vh] xl:left-3 xl:h-[76vh]"
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute bottom-0 -left-7 z-20 h-[41vh] w-auto object-contain object-bottom drop-shadow-lg sm:-left-2 sm:h-[56vh] sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:left-0 md:h-[64vh] lg:left-1 lg:h-[72vh] xl:left-3 xl:h-[76vh]"
       />
       <img
         src="/images/model-right.webp"
         alt="Siswi SMK Marhas Margahayu mengenakan seragam sekolah"
-        className="pointer-events-none absolute -right-9 bottom-0 z-20 h-[41vh] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:-right-2 sm:h-[56vh] md:right-0 md:h-[64vh] lg:right-1 lg:h-[72vh] xl:right-3 xl:h-[76vh]"
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute -right-9 bottom-0 z-20 h-[41vh] w-auto object-contain object-bottom drop-shadow-lg sm:-right-2 sm:h-[56vh] sm:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] md:right-0 md:h-[64vh] lg:right-1 lg:h-[72vh] xl:right-3 xl:h-[76vh]"
       />
 
       {/* Subtle bottom courtyard gradient for crisp bottom CTA contrast */}

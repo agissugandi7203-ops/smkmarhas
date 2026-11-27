@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 
 type JobMajor = "Semua" | "PPLG" | "Teknik Mesin";
@@ -289,6 +289,7 @@ export default function BursaKerjaPage() {
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const heroTouchStartX = useRef<number | null>(null);
 
   const heroSpotlights = useMemo(
     () => [
@@ -329,10 +330,34 @@ export default function BursaKerjaPage() {
   useEffect(() => {
     if (isHeroPaused || activeJob) return;
     const timer = setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % heroSpotlights.length);
+      if (!document.hidden && window.scrollY < 560) {
+        setHeroIndex((prev) => (prev + 1) % heroSpotlights.length);
+      }
     }, 4500);
     return () => clearInterval(timer);
   }, [isHeroPaused, activeJob, heroSpotlights.length]);
+
+  const handleHeroTouchStart = (e: React.TouchEvent) => {
+    setIsHeroPaused(true);
+    heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleHeroTouchEnd = (e: React.TouchEvent) => {
+    const startX = heroTouchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null && heroSpotlights.length > 1) {
+      const dx = endX - startX;
+      if (dx < -40) {
+        setHeroIndex((prev) => (prev + 1) % heroSpotlights.length);
+      } else if (dx > 40) {
+        setHeroIndex(
+          (prev) => (prev - 1 + heroSpotlights.length) % heroSpotlights.length,
+        );
+      }
+    }
+    heroTouchStartX.current = null;
+    setIsHeroPaused(false);
+  };
 
   const activeSpotlight = heroSpotlights[heroIndex] ?? heroSpotlights[0];
 
@@ -404,6 +429,8 @@ export default function BursaKerjaPage() {
           src="/images/hero-sky-bg.webp"
           alt="Langit biru SMK Marhas Margahayu"
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
         />
         <div
@@ -423,6 +450,8 @@ export default function BursaKerjaPage() {
           <img
             src="/images/model-left.webp"
             alt="Siswi SMK Marhas Margahayu"
+            loading="lazy"
+            decoding="async"
             className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
           />
         </div>
@@ -434,6 +463,8 @@ export default function BursaKerjaPage() {
           <img
             src="/images/model-right.webp"
             alt="Siswi SMK Marhas Margahayu"
+            loading="lazy"
+            decoding="async"
             className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
           />
         </div>
@@ -443,12 +474,16 @@ export default function BursaKerjaPage() {
           <div
             onMouseEnter={() => setIsHeroPaused(true)}
             onMouseLeave={() => setIsHeroPaused(false)}
-            className="group relative overflow-hidden rounded-[22px] bg-neutral-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] sm:rounded-[26px]"
+            onTouchStart={handleHeroTouchStart}
+            onTouchEnd={handleHeroTouchEnd}
+            className="group relative touch-pan-y overflow-hidden rounded-[22px] bg-neutral-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] sm:rounded-[26px]"
           >
             <div className="relative min-h-[380px] w-full sm:h-[440px] lg:h-[480px]">
               <img
                 src={activeSpotlight.image}
                 alt={activeSpotlight.title}
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
               />
               <div
@@ -751,6 +786,8 @@ export default function BursaKerjaPage() {
                         <img
                           src={job.logo}
                           alt={job.company}
+                          loading="lazy"
+                          decoding="async"
                           className="h-6 w-auto max-w-full object-contain"
                         />
                       </div>
@@ -983,6 +1020,8 @@ export default function BursaKerjaPage() {
                   <img
                     src={partner.src}
                     alt={partner.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-5 w-auto max-w-full object-contain opacity-85 transition hover:opacity-100"
                   />
                 </div>

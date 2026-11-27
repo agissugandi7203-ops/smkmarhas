@@ -7,6 +7,12 @@ export default function FloatingScrollbar() {
   const pathname = usePathname();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const idleTimerRef = useRef<number | null>(null);
+  const metricsRef = useRef({
+    maxScroll: 0,
+    maxTop: 1,
+    thumbH: 44,
+    scrollable: false,
+  });
   const dragStateRef = useRef<{
     startY: number;
     startScrollTop: number;
@@ -18,30 +24,47 @@ export default function FloatingScrollbar() {
   const [active, setActive] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  const updateMetrics = useCallback(() => {
+  // Recompute layout dimensions only on resize / DOM height changes, never on every scroll tick
+  const measureLayout = useCallback(() => {
     const doc = document.documentElement;
     const winH = window.innerHeight;
     const totalH = doc.scrollHeight;
     const maxScroll = totalH - winH;
 
     if (maxScroll <= 4) {
+      metricsRef.current.scrollable = false;
       setScrollable(false);
       return;
     }
 
-    const trackH = trackRef.current?.clientHeight ?? Math.max(winH - 24, 100);
+    const trackH = trackRef.current?.clientHeight ?? Math.max(winH - 8, 100);
     const ratio = winH / totalH;
     const nextThumbH = Math.max(Math.round(trackH * ratio), 44);
     const maxTop = Math.max(trackH - nextThumbH, 1);
     const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
 
+    metricsRef.current = {
+      maxScroll,
+      maxTop,
+      thumbH: nextThumbH,
+      scrollable: true,
+    };
+
     setScrollable(true);
-    setThumbHeight(nextThumbH);
+    setThumbHeight((prev) => (prev === nextThumbH ? prev : nextThumbH));
     setThumbTop(Math.round(progress * maxTop));
   }, []);
 
+  const syncScrollPosition = useCallback(() => {
+    const { maxScroll, maxTop, scrollable: canScroll } = metricsRef.current;
+    if (!canScroll || maxScroll <= 0) return;
+    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    const nextTop = Math.round(progress * maxTop);
+    setThumbTop((prev) => (prev === nextTop ? prev : nextTop));
+  }, []);
+
   const flashActive = useCallback(() => {
-    setActive(true);
+    setActive((prev) => (prev ? prev : true));
     if (idleTimerRef.current) {
       window.clearTimeout(idleTimerRef.current);
     }
@@ -51,49 +74,57 @@ export default function FloatingScrollbar() {
   }, []);
 
   useEffect(() => {
+    // Skip attaching desktop floating scrollbar listeners on small mobile screens
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      return;
+    }
+
     let rafId = 0;
-    const sync = () => {
+    let resizeRaf = 0;
+
+    const onScroll = () => {
       if (!rafId) {
         rafId = window.requestAnimationFrame(() => {
           rafId = 0;
-          updateMetrics();
+          syncScrollPosition();
+        });
+      }
+      flashActive();
+    };
+
+    const onResize = () => {
+      if (!resizeRaf) {
+        resizeRaf = window.requestAnimationFrame(() => {
+          resizeRaf = 0;
+          measureLayout();
         });
       }
     };
 
-    const onScroll = () => {
-      sync();
-      flashActive();
-    };
-
-    sync();
+    onResize();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", sync, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
-    const observer = new ResizeObserver(sync);
+    const observer = new ResizeObserver(onResize);
     observer.observe(document.body);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", sync);
+      window.removeEventListener("resize", onResize);
       observer.disconnect();
     };
-  }, [pathname, updateMetrics, flashActive]);
+  }, [pathname, measureLayout, syncScrollPosition, flashActive]);
 
   useEffect(() => {
     if (!dragging) return;
 
     const onPointerMove = (e: PointerEvent) => {
       const drag = dragStateRef.current;
-      const track = trackRef.current;
-      if (!drag || !track) return;
-
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      const trackH = track.clientHeight;
-      const maxTop = Math.max(trackH - thumbHeight, 1);
+      const { maxScroll, maxTop } = metricsRef.current;
+      if (!drag || maxScroll <= 0) return;
 
       const deltaY = e.clientY - drag.startY;
       const scrollDelta = (deltaY / maxTop) * maxScroll;
@@ -117,7 +148,7 @@ export default function FloatingScrollbar() {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
     };
-  }, [dragging, thumbHeight, flashActive]);
+  }, [dragging, flashActive]);
 
   const handleThumbPointerDown = (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -132,12 +163,12 @@ export default function FloatingScrollbar() {
 
   const handleTrackPointerDown = (e: React.PointerEvent) => {
     const track = trackRef.current;
-    if (!track) return;
+    const { maxScroll, thumbH } = metricsRef.current;
+    if (!track || maxScroll <= 0) return;
     const rect = track.getBoundingClientRect();
-    const clickY = e.clientY - rect.top - thumbHeight / 2;
-    const maxTop = Math.max(rect.height - thumbHeight, 1);
+    const clickY = e.clientY - rect.top - thumbH / 2;
+    const maxTop = Math.max(rect.height - thumbH, 1);
     const ratio = Math.min(Math.max(clickY / maxTop, 0), 1);
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
     window.scrollTo({
       top: ratio * maxScroll,
@@ -169,7 +200,7 @@ export default function FloatingScrollbar() {
           height: `${thumbHeight}px`,
           transform: `translate3d(0, ${thumbTop}px, 0)`,
         }}
-        className={`rounded-l-full bg-white/95 shadow-[0_2px_10px_rgba(15,23,42,0.32)] ring-1 ring-slate-900/25 backdrop-blur-md transition-[width,background-color] duration-150 ${
+        className={`rounded-l-full bg-white/95 shadow-[0_2px_10px_rgba(15,23,42,0.32)] ring-1 ring-slate-900/25 transition-[width,background-color] duration-150 ${
           dragging
             ? "w-2.5 bg-white"
             : "w-1.5 hover:w-2.5 hover:bg-white"
