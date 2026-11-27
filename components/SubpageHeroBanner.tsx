@@ -56,7 +56,7 @@ export default function SubpageHeroBanner({
           <img
             src="/images/model-left.webp"
             alt="Siswi SMK Marhas Margahayu"
-            className="h-[440px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[500px]"
+            className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
           />
         </div>
 
@@ -67,14 +67,14 @@ export default function SubpageHeroBanner({
           <img
             src="/images/model-right.webp"
             alt="Siswi SMK Marhas Margahayu"
-            className="h-[440px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[500px]"
+            className="h-[460px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(6,22,44,0.28)] 2xl:h-[520px]"
           />
         </div>
 
         {/* Centered Rounded Feature Banner */}
         <div className="relative z-20 mx-auto max-w-[1280px] px-5 pb-12 sm:px-8 sm:pb-14">
           <div className="group relative overflow-hidden rounded-[22px] bg-neutral-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] sm:rounded-[26px]">
-            <div className="relative min-h-[340px] w-full sm:h-[400px] lg:h-[440px]">
+            <div className="relative min-h-[380px] w-full sm:h-[440px] lg:h-[480px]">
               <img
                 src={image}
                 alt={imageAlt}

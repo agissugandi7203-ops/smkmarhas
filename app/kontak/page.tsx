@@ -285,7 +285,7 @@ export default function ContactPage() {
 
                 {/* Phone & WhatsApp Sekolah */}
                 <a
-                  href="https://wa.me/62225410926"
+                  href="https://wa.me/628112120040"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between gap-4 rounded-2xl bg-slate-50/90 p-3.5 transition hover:bg-sky-50/80"
@@ -309,7 +309,7 @@ export default function ContactPage() {
                         WhatsApp &amp; Telepon
                       </p>
                       <p className="truncate text-xs text-slate-500 sm:text-[13px]">
-                        (022) 5410926 / (022) 54419331
+                        +62 811-2120-040
                       </p>
                     </div>
                   </div>

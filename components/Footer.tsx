@@ -22,7 +22,7 @@ function SocialIcons() {
     <div className="flex flex-wrap items-center gap-2.5">
       {/* WhatsApp */}
       <a
-        href="https://wa.me/62225410926"
+        href="https://wa.me/628112120040"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp SMK Marhas"
@@ -203,10 +203,10 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/95">
               <li>
                 <a
-                  href="tel:0225410926"
+                  href="tel:+628112120040"
                   className="transition-opacity hover:opacity-75"
                 >
-                  (022) 5410926
+                  +62 811-2120-040
                 </a>
               </li>
               <li>
@@ -219,7 +219,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/62225410926"
+                  href="https://wa.me/628112120040"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-opacity hover:opacity-75"
