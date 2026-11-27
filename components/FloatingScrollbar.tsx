@@ -169,7 +169,7 @@ export default function FloatingScrollbar() {
           height: `${thumbHeight}px`,
           transform: `translate3d(0, ${thumbTop}px, 0)`,
         }}
-        className={`rounded-l-full bg-white/95 shadow-[0_1px_8px_rgba(15,23,42,0.28)] ring-1 ring-slate-900/20 backdrop-blur-md transition-[width,background-color] duration-150 ${
+        className={`rounded-l-full bg-white/95 shadow-[0_2px_10px_rgba(15,23,42,0.32)] ring-1 ring-slate-900/25 backdrop-blur-md transition-[width,background-color] duration-150 ${
           dragging
             ? "w-2.5 bg-white"
             : "w-1.5 hover:w-2.5 hover:bg-white"

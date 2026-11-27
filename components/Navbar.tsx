@@ -110,13 +110,18 @@ export default function Navbar({
 
   useEffect(() => {
     const footer = document.querySelector("footer");
+    const heroSection = document.querySelector("section");
+    const isFullScreenHero = heroSection?.classList.contains("h-screen") ?? false;
     let rafId = 0;
 
     const update = () => {
       rafId = 0;
       const y = window.scrollY;
       const nextScrolled = y > 24;
-      const nextPastHero = y > Math.max(window.innerHeight - 90, 560);
+      const nextPastHero = heroSection
+        ? heroSection.getBoundingClientRect().bottom <=
+          (isFullScreenHero ? 68 : 165)
+        : y > Math.max(window.innerHeight - 90, 560);
       const nextOverFooter = footer
         ? footer.getBoundingClientRect().top <= 72
         : false;
@@ -299,14 +304,14 @@ export default function Navbar({
               rel="noopener noreferrer"
               className={`group inline-flex cursor-pointer rounded-full p-0.5 backdrop-blur-md transition duration-300 ease-out hover:scale-[1.02] active:scale-[0.99] ${
                 useDarkText
-                  ? "border border-black/10 bg-black/5 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+                  ? "border border-slate-300/90 bg-white/90 shadow-[0_6px_18px_rgba(15,23,42,0.10)]"
                   : "border border-white/30 bg-white/15 shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
               }`}
             >
               <span
                 className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-300 sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[14px] ${
                   useDarkText
-                    ? "bg-white/80 text-[#111827] group-hover:bg-[#111827] group-hover:text-white"
+                    ? "bg-white text-[#111827] group-hover:bg-[#111827] group-hover:text-white"
                     : "bg-white/15 text-white group-hover:bg-white group-hover:text-[#111827]"
                 }`}
               >
