@@ -17,15 +17,14 @@ body {
   color: #ffffff;
 }
 
-/* Hide native layout-reserving page scrollbar so FloatingScrollbar overlays seamlessly without cutting edges */
+/* Hide native root & container scrollbars cleanly so only FloatingScrollbar renders transparently over full-bleed pages */
 html,
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
+::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
